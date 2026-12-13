@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Diagnostic } from "../diagnostics/schema";
 import { importDiagnostic } from "../diagnostics/redact";
+import { readInput } from "../diagnostics/input";
 export function ImportDialog({
   close,
   accept,
@@ -19,22 +20,26 @@ export function ImportDialog({
       <h2 id="title">Import diagnostic</h2>
       <p>
         Choose one JSON file or paste one trace. Sensitive keys are masked
-        before inspection.
+        before inspection. Limit 2 MiB, 64 levels and 10,000 JSON values.
       </p>
       <form
         autoComplete="off"
         onSubmit={async (event) => {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
-          const file = data.get("file") as File;
-          const paste = String(data.get("paste")).trim();
-          if (Boolean(file.name) === Boolean(paste))
-            return setError("Provide either a file or pasted JSON.");
+          const file =
+            event.currentTarget.querySelector<HTMLInputElement>(
+              "input[type=file]",
+            )?.files?.[0];
+          setError("");
           setBusy(true);
           try {
             const trace = importDiagnostic(
-              paste || (await file.text()),
-              String(data.get("keys")).split(",").filter(Boolean),
+              await readInput(file, String(data.get("paste") ?? "")),
+              String(data.get("keys"))
+                .split(",")
+                .map((key) => key.trim())
+                .filter(Boolean),
             );
             if (dialog.current?.isConnected) accept(trace);
           } catch (e) {

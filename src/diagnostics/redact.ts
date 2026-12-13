@@ -1,3 +1,4 @@
+import { parseInput } from "./input";
 import { diagnosticSchema, type Diagnostic } from "./schema";
 
 const mask = "[REDACTED]";
@@ -13,7 +14,7 @@ export function redact(
     const name = normalize(key);
     return (
       custom.has(name) ||
-      /authorization|cookie|token|password|secret|apikey|sessionid|credential/.test(
+      /authorization|cookie|token|password|secret|apikey|sessionid|credential|privatekey|passphrase|passwd|accesskey|signingkey|signature|^auth$|^pwd$|^xauth$/.test(
         name,
       )
     );
@@ -45,9 +46,13 @@ export function redact(
   url.username = "";
   url.password = "";
   url.hash = "";
-  for (const key of new Set(url.searchParams.keys())) {
-    if (sensitive(key) || key === "code") url.searchParams.set(key, mask);
+  // URLSearchParams decodes one layer of percent encoding, including key names.
+  const params = new URLSearchParams();
+  for (const [key, value] of url.searchParams) {
+    const hidden = sensitive(key) || /^(code|sig|key)$/i.test(key);
+    params.append(key, hidden ? mask : cleanText(value));
   }
+  url.search = params.toString();
   const { request, response } = trace;
   return {
     ...trace,
@@ -67,24 +72,32 @@ export function redact(
 }
 
 export function importDiagnostic(text: string, keys: string[] = []) {
-  let data: unknown;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error(
-      "Invalid JSON. Check double quotes, commas and closing brackets.",
-    );
-  }
+  const data = parseInput(text);
   const result = diagnosticSchema.safeParse(data);
   if (!result.success) {
     const issue = result.error.issues[0];
     const path = issue.path.slice(0, 2).join(".") || "Diagnostic";
+    const hints: Record<string, string> = {
+      "request.url": "Use an absolute HTTP or HTTPS URL.",
+      "request.method": "Use an uppercase HTTP method such as GET or POST.",
+      "response.status": "Use an integer from 100 to 599.",
+      "request.body": "Provide a JSON value or null for an empty body.",
+      "response.body": "Provide a JSON value or null for an empty body.",
+      "request.headers":
+        "Provide an object with nonblank header names and string values.",
+      "response.headers":
+        "Provide an object with nonblank header names and string values.",
+      timestamp:
+        "Use an ISO timestamp with a time zone, e.g. 2026-05-14T10:42:00Z.",
+      durationMs: "Provide a nonnegative number of milliseconds.",
+      environment: "Provide a nonblank environment name.",
+    };
     throw new Error(
       path +
         " — " +
         (issue.code === "unrecognized_keys"
           ? "Remove unexpected fields."
-          : issue.message),
+          : (hints[path] ?? issue.message)),
     );
   }
   return redact(result.data, keys);
