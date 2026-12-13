@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-05-14T10:33:03Z",
+  "environment": "Acceptance",
+  "durationMs": 315,
+  "request": {
+    "method": "POST",
+    "url": "https://shop.example.test/rest/store/v1/payments",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer synthetic",
+      "X-Microflow": "Store.ACT_POST_payments"
+    },
+    "body": {
+      "orderId": "ORD-8021",
+      "amount": -1
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-ID": "mx-7213"
+    },
+    "body": {
+      "error": "Amount must be positive"
+    }
+  }
+}

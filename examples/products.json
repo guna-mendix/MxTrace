@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-05-14T10:30:04Z",
+  "environment": "Acceptance",
+  "durationMs": 124,
+  "request": {
+    "method": "GET",
+    "url": "https://shop.example.test/rest/store/v1/products",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer synthetic",
+      "X-Microflow": "Store.ACT_GET_products"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-ID": "mx-7214"
+    },
+    "body": [
+      {
+        "code": "MX-482",
+        "name": "Desk lamp"
+      }
+    ]
+  }
+}

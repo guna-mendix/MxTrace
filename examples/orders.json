@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-05-14T10:42:00Z",
+  "environment": "Acceptance",
+  "durationMs": 248,
+  "request": {
+    "method": "POST",
+    "url": "https://shop.example.test/rest/store/v1/orders",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer synthetic",
+      "X-Microflow": "Store.ACT_POST_orders"
+    },
+    "body": {
+      "customerId": "CUS-1042",
+      "productCode": "MX-482",
+      "quantity": 3,
+      "currency": "EUR"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-ID": "mx-7210"
+    },
+    "body": {
+      "orderId": "ORD-8021",
+      "status": "Created",
+      "total": 149.85,
+      "currency": "EUR"
+    }
+  }
+}

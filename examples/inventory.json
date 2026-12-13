@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-14T10:36:02Z",
+  "environment": "Acceptance",
+  "durationMs": 162,
+  "request": {
+    "method": "PATCH",
+    "url": "https://shop.example.test/rest/store/v1/inventory/482",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer synthetic",
+      "X-Microflow": "Store.ACT_PATCH_inventory"
+    },
+    "body": {
+      "stock": 48
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-ID": "mx-7212"
+    },
+    "body": {
+      "updated": true
+    }
+  }
+}

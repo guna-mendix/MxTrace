@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-14T10:39:01Z",
+  "environment": "Acceptance",
+  "durationMs": 86,
+  "request": {
+    "method": "GET",
+    "url": "https://shop.example.test/rest/store/v1/customers/1042",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer synthetic",
+      "X-Microflow": "Store.ACT_GET_customers"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-ID": "mx-7211"
+    },
+    "body": {
+      "error": "Unauthorized",
+      "message": "Session expired"
+    }
+  }
+}
