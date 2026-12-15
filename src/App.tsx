@@ -1,3 +1,4 @@
+import { Compare } from "./components/Compare";
 import { useState } from "react";
 import {
   Activity,
@@ -82,14 +83,11 @@ export default function App() {
       </header>
       <main className="wrap">
         {compare ? (
-          <section className="empty">
-            <GitCompare />
-            <h2>Trace comparison</h2>
-            <p>Comparison is planned for a future release.</p>
-            <button onClick={() => setCompare(false)}>
-              Return to inspector
-            </button>
-          </section>
+          <Compare
+            traces={traces}
+            active={active}
+            imports={traces.length - examples.length}
+          />
         ) : (
           <>
             <div className="intro">

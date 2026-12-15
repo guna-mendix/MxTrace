@@ -363,3 +363,59 @@ footer {
     flex-basis: 70%;
   }
 }
+.comparison {
+  padding-bottom: 30px;
+}
+.choices,
+.difference {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.choices label,
+.difference > div {
+  font-weight: 600;
+}
+.choices select,
+.choices input {
+  width: 100%;
+  margin-top: 8px;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: white;
+  border: 1px solid #aebdcb;
+  padding: 10px;
+  border-radius: 7px;
+}
+.choices label:last-child,
+.difference h3 {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.comparison [role="status"] {
+  margin: 22px 0 14px;
+}
+.modified {
+  color: #75420b;
+  background: #fff0cd;
+}
+.difference pre {
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comparison button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 700px) {
+  .choices,
+  .difference {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
